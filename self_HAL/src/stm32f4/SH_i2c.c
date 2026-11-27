@@ -19,3 +19,7 @@ void SH_I2C_SendData(SH_I2C* I2Cx,uint8_t Data){
 uint8_t SH_I2C_ResiveData(SH_I2C* I2Cx){
 	I2C_ReceiveData( I2Cx);
 }
+
+bool SH_I2C_CheckEvent(SH_I2C* I2Cx,uint32_t EVENT){
+	I2C_CheckEvent(I2Cx,EVENT);
+}
