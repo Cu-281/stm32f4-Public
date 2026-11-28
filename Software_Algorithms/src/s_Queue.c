@@ -22,22 +22,41 @@ static inline uint16_t next_idx(const Queue_Typedef* q, uint16_t idx)
     return (idx + 1u >= q->length) ? 0u : idx + 1u;
 }
 
+
+
 /* ---- 通用接口 ---- */
 
 void Queue_Init(Queue_Typedef* q, void* buffer, size_t elem_count, size_t element_size)
 {
     if (q == NULL || buffer == NULL || element_size == 0) return;
+	q->inited = false;
     q->dataarr = (uint8_t*)buffer;
     q->element_size = element_size;
     q->length = (uint16_t)elem_count;
     q->head = q->tail = q->count = 0;
+	q->inited = true;
 }
 
 bool Queue_Add(Queue_Typedef* q, const void* data)
 {
-    if (Queue_IsFull(q) || data == NULL) return false;
+	if (Queue_IsFull(q) || data == NULL) return false;
     memcpy(elem_ptr(q, q->tail), data, q->element_size);
     q->tail = next_idx(q, q->tail);
+    q->count++;
+    return true;
+}
+
+bool Queue_Put(Queue_Typedef* q, const void* data)
+{
+	if (Queue_IsFull(q) || data == NULL) return false;
+	int16_t k = (int16_t)q->head;
+	if (q->head == 0){
+		q->head = (uint16_t)(q->length - 1);
+	}
+    else{
+        q->head--;
+	}
+    memcpy(elem_ptr(q, q->head), data, q->element_size);
     q->count++;
     return true;
 }

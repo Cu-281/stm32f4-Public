@@ -23,6 +23,7 @@ typedef struct {
     uint16_t tail;          /* 队尾元素下标 */
     uint16_t length;        /* 最大元素个数 = 缓冲字节数 / element_size */
     uint16_t count;         /* 当前有效元素个数 */
+	bool inited;			/*是否经过初始化*/
 } Queue_Typedef;
 
 /* ---- 通用接口（任意元素） ---- */
@@ -35,6 +36,9 @@ void Queue_Init(Queue_Typedef* q, void* buffer, size_t elem_count, size_t elemen
 /* 入队一个元素（深拷贝 element_size 字节），满则返回 false */
 bool Queue_Add(Queue_Typedef* q, const void* data);
 
+/* 从队头插入一个元素 */
+bool Queue_Put(Queue_Typedef* q, const void* data);
+	
 /* 出队一个元素到 out_data，空则返回 false */
 bool Queue_Out(Queue_Typedef* q, void* out_data);
 
@@ -49,7 +53,7 @@ void Queue_InitByte(Queue_Typedef* q, void* buffer, size_t buf_bytes);
     do { \
         /* 编译期检查：确保传入的数组元素大小必须是 1 字节 */ \
         _Static_assert(sizeof(arr[0]) == 1, "QueueByte element must be 1 byte"); \
-        (void)sizeof(_static_assert); \
+        /*(void)sizeof(_static_assert); \*/\
         Queue_InitByte((q), (arr), sizeof(arr)); \
     } while(0)
 	
@@ -66,17 +70,19 @@ bool Queue_CheckByte(Queue_Typedef* q, uint8_t* out_data, uint16_t index);
 
 static inline bool Queue_IsEmpty(const Queue_Typedef* q)
 {
+	if(q == NULL) {return false;}
     return (q != NULL) && (q->count == 0);
 }
 
 static inline bool Queue_IsFull(const Queue_Typedef* q)
 {
+	if(q == NULL) {return false;}
     return (q != NULL) && (q->count == q->length);
 }
 
-static inline bool Queue_IsInited(const Queue_Typedef* q)
-{
-	return (q != NULL);
+static inline bool Queue_IsInited(const Queue_Typedef* q){
+	if(q == NULL) {return false;}
+	
 }
 
 static inline uint16_t Queue_Get_count(const Queue_Typedef* q)
