@@ -16,10 +16,28 @@ void SH_I2C_SendData(SH_I2C* I2Cx,uint8_t Data){
 	I2C_SendData(I2Cx, Data);
 }
 
-uint8_t SH_I2C_ResiveData(SH_I2C* I2Cx){
-	I2C_ReceiveData( I2Cx);
+uint8_t SH_I2C_ReceiveData(SH_I2C* I2Cx){
+	return I2C_ReceiveData( I2Cx);
 }
 
 bool SH_I2C_CheckEvent(SH_I2C* I2Cx,uint32_t EVENT){
-	I2C_CheckEvent(I2Cx,EVENT);
+	return I2C_CheckEvent(I2Cx,EVENT);
+}
+
+bool SH_I2C_CheckSingleFlag(SH_I2C* I2Cx,uint32_t flag){
+	return I2C_GetFlagStatus(I2Cx,flag);
+}
+
+void SH_I2C_ClearFlag(SH_I2C* I2Cx,uint32_t flag){
+	I2C_ClearFlag(I2Cx,flag);
+}
+
+void SH_I2C_SoftReset(SH_I2C* I2Cx){
+	I2C_SoftwareResetCmd(I2Cx,ENABLE);
+	for(volatile int i = 0; i < 100; i++); 
+	I2C_SoftwareResetCmd(I2Cx,DISABLE);
+}
+
+void SH_I2C_Reset(SH_I2C* I2Cx){
+	I2C_DeInit(I2Cx);
 }
