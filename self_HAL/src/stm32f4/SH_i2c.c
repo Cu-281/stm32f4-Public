@@ -41,3 +41,11 @@ void SH_I2C_SoftReset(SH_I2C* I2Cx){
 void SH_I2C_Reset(SH_I2C* I2Cx){
 	I2C_DeInit(I2Cx);
 }
+
+void SH_I2C_ACK(SH_I2C* I2Cx){
+	I2C_AcknowledgeConfig(I2Cx,ENABLE);
+}
+
+void SH_I2C_NACK(SH_I2C* I2Cx){
+	I2C_AcknowledgeConfig(I2Cx,DISABLE);
+}

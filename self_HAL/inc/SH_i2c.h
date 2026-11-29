@@ -12,6 +12,8 @@ bool SH_I2C_CheckSingleFlag(SH_I2C* I2Cx,uint32_t flag);
 void SH_I2C_ClearFlag(SH_I2C* I2Cx,uint32_t flag);
 void SH_I2C_SoftReset(SH_I2C* I2Cx);
 void SH_I2C_Reset(SH_I2C* I2Cx);
+void SH_I2C_ACK(SH_I2C* I2Cx);
+void SH_I2C_NACK(SH_I2C* I2Cx);
 
 
 #endif
