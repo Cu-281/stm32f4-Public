@@ -49,3 +49,35 @@ void SH_I2C_ACK(SH_I2C* I2Cx){
 void SH_I2C_NACK(SH_I2C* I2Cx){
 	I2C_AcknowledgeConfig(I2Cx,DISABLE);
 }
+
+void SH_I2C_EV_ISR_Enable(SH_I2C* I2Cx){
+	I2C_ITConfig(I2Cx,I2C_IT_EVT,ENABLE);
+}
+
+void SH_I2C_EV_ISR_Disable(SH_I2C* I2Cx){
+	I2C_ITConfig(I2Cx,I2C_IT_EVT,DISABLE);
+}
+
+void SH_I2C_BUF_ISR_Enable(SH_I2C* I2Cx){
+	I2C_ITConfig(I2Cx,I2C_IT_BUF,ENABLE);
+}
+
+void SH_I2C_BUF_ISR_Disable(SH_I2C* I2Cx){
+	I2C_ITConfig(I2Cx,I2C_IT_BUF,DISABLE);
+}
+
+void SH_I2C_ERR_ISR_Enable(SH_I2C* I2Cx){
+	I2C_ITConfig(I2Cx,I2C_IT_ERR,ENABLE);
+}
+
+void SH_I2C_ERR_ISR_Disable(SH_I2C* I2Cx){
+	I2C_ITConfig(I2Cx,I2C_IT_ERR,DISABLE);
+}
+
+void SH_I2C_ALL_ISR_Enable(SH_I2C* I2Cx){
+	I2C_ITConfig(I2Cx,I2C_IT_EVT | I2C_IT_BUF | I2C_IT_ERR,ENABLE);
+}
+
+void SH_I2C_ALL_ISR_Disable(SH_I2C* I2Cx){
+	I2C_ITConfig(I2Cx,I2C_IT_EVT | I2C_IT_BUF | I2C_IT_ERR,DISABLE);
+}

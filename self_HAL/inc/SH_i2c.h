@@ -14,6 +14,14 @@ void SH_I2C_SoftReset(SH_I2C* I2Cx);
 void SH_I2C_Reset(SH_I2C* I2Cx);
 void SH_I2C_ACK(SH_I2C* I2Cx);
 void SH_I2C_NACK(SH_I2C* I2Cx);
+void SH_I2C_EV_ISR_Enable(SH_I2C* I2Cx);
+void SH_I2C_EV_ISR_Disable(SH_I2C* I2Cx);
+void SH_I2C_BUF_ISR_Enable(SH_I2C* I2Cx);
+void SH_I2C_BUF_ISR_Disable(SH_I2C* I2Cx);
+void SH_I2C_ERR_ISR_Enable(SH_I2C* I2Cx);
+void SH_I2C_ERR_ISR_Disable(SH_I2C* I2Cx);
+void SH_I2C_ALL_ISR_Enable(SH_I2C* I2Cx);
+void SH_I2C_ALL_ISR_Disable(SH_I2C* I2Cx);
 
 
 #endif
