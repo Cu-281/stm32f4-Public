@@ -82,7 +82,7 @@ static inline bool Queue_IsFull(const Queue_Typedef* q)
 
 static inline bool Queue_IsInited(const Queue_Typedef* q){
 	if(q == NULL) {return false;}
-	
+	return q->inited;
 }
 
 static inline uint16_t Queue_Get_count(const Queue_Typedef* q)

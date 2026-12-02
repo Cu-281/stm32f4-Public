@@ -9,7 +9,7 @@ void SH_I2C_Stop(SH_I2C* I2Cx){
 }
 
 void SH_I2C_Send7BitADDR(SH_I2C* I2Cx,uint8_t Address, uint8_t I2C_Direction){
-	I2C_Send7bitAddress(I2Cx, Address, I2C_Direction);
+	I2C_Send7bitAddress(I2Cx, (Address << 1), I2C_Direction);
 }
 
 void SH_I2C_SendData(SH_I2C* I2Cx,uint8_t Data){
