@@ -8,6 +8,7 @@ bool DataFrame_Creat(DataFrame_t *Frame, const FrameHandle_t *Handle){
 	Frame->DataNum = Handle->DataNum;
 	Frame->FrameHead = Handle->FrameHead;
 	Frame->FrameTail = Handle->FrameTail;
+	Frame->CheckPoly = Handle->CheckPoly;
 	Frame->SendMask = Handle->SendMask;
 	Frame->valid = true;
 	for(uint8_t i = 0;i < MAX_DATANUM;i++){Frame->Datas[i] = 0;}

@@ -6,12 +6,14 @@
 #include "s_Queue.h"
 
 #ifndef MAX_DATANUM
-#define MAX_DATANUM 16
+#define MAX_DATANUM 32
 #endif
 
 #if MAX_DATANUM >= 256 || MAX_DATANUM <= 0
 #error "MAX_DATANUM must between 1 and 255!"
 #endif
+
+#define CRC8_INIT 0xFF
 
 /* 发送字段掩码（低 4 位有效，数据段恒发不参与掩码） */
 #define FRAME_FIELD_HEAD   (1u << 0)  /* 帧头 */
@@ -41,6 +43,7 @@ typedef struct {
     uint8_t         DataNum;
     uint8_t         Datas[MAX_DATANUM];
     uint8_t 		SendMask;
+	uint8_t 		CheckPoly;
     FrameCheckType_t CheckType;
 	bool 			valid;
 } DataFrame_t;
@@ -51,6 +54,7 @@ typedef struct {
     uint8_t         FrameTail;
     uint8_t         DataNum;
     uint8_t 		SendMask;
+	uint8_t 		CheckPoly;
     FrameCheckType_t CheckType;
 } FrameHandle_t;
 
@@ -76,13 +80,26 @@ bool DataFrame_UnpackByFrame(DataFrame_t *Frame, Queue_Typedef *ByteQueue);
 
 /*返回校验值*/
 #define NOCHACK 256
+static inline uint8_t CHECK_CRC8(const DataFrame_t* Frame){
+	uint8_t init = CRC8_INIT;
+	for(int i = 0;i < Frame->DataNum;i++){
+		init ^= Frame->Datas[i];
+		if(init & 0x80){
+			init <<= 1;
+			init ^= Frame->CheckPoly;
+		}else{
+			init <<= 1;
+		}
+	}
+	return init;
+}
 static inline uint16_t Chack_Data(const DataFrame_t* Frame){
 	uint8_t Chack = 0;
 	switch((uint8_t)Frame->CheckType){
 		/*case FRAME_CHECK_NONE:
 			return NOCHACK;*/
 		case FRAME_CHECK_CRC8:
-			return NOCHACK;//暂不支持，等后续实现CRC校验器
+			return CHECK_CRC8(Frame);
 		case FRAME_CHECK_SUM8:
 			Chack += Frame->DataNum;
 			for(uint8_t i = 0;i < Frame->DataNum;i++){Chack += Frame->Datas[i];}
