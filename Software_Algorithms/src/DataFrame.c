@@ -110,6 +110,19 @@ bool DataFrame_ScanData(DataFrame_t* Frame,Queue_Typedef* ByteQueue,uint8_t Head
 				}
 				else if(i < datastartidx + DataNum){//还有所需数据，填充
 					Frame->Datas[i - datastartidx] = nowdata;
+					/* ---- 补丁：填满最后一个数据字节，且后续无 CHECK/TAIL 校验时，就地收尾 ---- */
+					if(i == datastartidx + DataNum - 1
+					   && !(ScanMask & FRAME_FIELD_CHECK)
+					   && !(ScanMask & FRAME_FIELD_TAIL)){
+						/* 数据已全部填充完毕，后续字段均跳过。
+						 * 直接按帧长 needlen 出队（覆盖全部数据字节），
+						 * 置 valid 并返回，不再依赖 CHECK_END 状态推进。 */
+						Frame->valid = true;
+						for(uint16_t j = 0; j < needlen; j++){
+							Queue_OutByte(ByteQueue, &nowdata);
+						}
+						return true;
+					}
 					break;
 				}else{//所需数据满，推进
 					s = CHECK_CMASK;
