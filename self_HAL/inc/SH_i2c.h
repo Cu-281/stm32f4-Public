@@ -22,6 +22,7 @@ void SH_I2C_ERR_ISR_Enable(SH_I2C* I2Cx);
 void SH_I2C_ERR_ISR_Disable(SH_I2C* I2Cx);
 void SH_I2C_ALL_ISR_Enable(SH_I2C* I2Cx);
 void SH_I2C_ALL_ISR_Disable(SH_I2C* I2Cx);
-
+void SH_I2C_Enable(SH_I2C* I2Cx);
+void SH_I2C_Disable(SH_I2C* I2Cx);
 
 #endif

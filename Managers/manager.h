@@ -3,7 +3,6 @@
 #include <stdbool.h>
 #include <stdlib.h>
 #include <stdint.h>
-
 #ifndef MAX_MODULE_NUM
 #define MAX_MODULE_NUM 10   // 每个管理器最多可注册的模块数
 #endif

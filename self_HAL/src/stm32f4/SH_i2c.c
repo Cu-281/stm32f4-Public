@@ -81,3 +81,11 @@ void SH_I2C_ALL_ISR_Enable(SH_I2C* I2Cx){
 void SH_I2C_ALL_ISR_Disable(SH_I2C* I2Cx){
 	I2C_ITConfig(I2Cx,I2C_IT_EVT | I2C_IT_BUF | I2C_IT_ERR,DISABLE);
 }
+
+void SH_I2C_Enable(SH_I2C* I2Cx){
+	I2C_Cmd(I2Cx,ENABLE);
+}
+void SH_I2C_Disable(SH_I2C* I2Cx){
+	I2C_Cmd(I2Cx,DISABLE);
+}
+
