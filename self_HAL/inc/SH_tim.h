@@ -25,6 +25,8 @@ void     SH_TIM_ClearFlag(SH_TIM* TIM, uint32_t flag);
 void     SH_TIM_Enable(SH_TIM* TIM);
 void     SH_TIM_Disable(SH_TIM* TIM);
 
+void SH_TIM_PWMEnable(SH_TIM* TIM);
+void SH_TIM_PWMDisable(SH_TIM* TIM);
 
 #endif
 

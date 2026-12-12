@@ -58,12 +58,23 @@ void SH_TIM_ClearFlag(SH_TIM* TIM, uint32_t flag) {
 }
 
 /* 计数器使能 */
-void     SH_TIM_Enable(SH_TIM* TIM)
+void SH_TIM_Enable(SH_TIM* TIM)
 {
 	//TIM->CR1 |= TIM_CR1_CEN;
 	TIM_Cmd(TIM,ENABLE);
 }
-void     SH_TIM_Disable(SH_TIM* TIM)
+
+void SH_TIM_Disable(SH_TIM* TIM)
 {
 	TIM->CR1 &= ~(uint16_t)TIM_CR1_CEN;
+}
+
+void SH_TIM_PWMEnable(SH_TIM* TIM)
+{
+	TIM_CtrlPWMOutputs(TIM1, ENABLE);
+}
+
+void SH_TIM_PWMDisable(SH_TIM* TIM)
+{
+	TIM_CtrlPWMOutputs(TIM1, DISABLE);
 }
