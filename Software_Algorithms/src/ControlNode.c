@@ -19,6 +19,8 @@ void CtrNodeInit(CtrlNode_TypeDef* Node,
     Node->controllaw_callback = controllaw_callback;
     Node->out_callback       = out_callback;
     Node->outnum             = 0;
+	Node->divcount			 = 0;								
+	Node->div				 = 0;								//需要的话外部自己改
 	Node->inited = true;
 }
 
@@ -42,7 +44,12 @@ void CtrlNodeExcute(CtrlNode_TypeDef* Node)
 
     /* 输出回调可选 */
     if (Node->out_callback != NULL) {
-        Node->out_callback(Node->processeddata);
+		if(Node->divcount >= Node->div || Node->div == 0){
+			Node->out_callback(Node->processeddata);
+			Node->divcount = 1;
+		}else{
+			Node->divcount++;
+		}
     }
 
     Node->outnum++;

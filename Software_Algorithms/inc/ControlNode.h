@@ -27,6 +27,8 @@ typedef struct {
     controllaw   controllaw_callback;
     out_cb       out_callback;
     uint8_t      outnum;           /* 已执行次数，内部字段请勿直接修改 */
+	uint8_t		 divcount;
+	uint8_t		 div;
 	bool inited;
 } CtrlNode_TypeDef;
 
