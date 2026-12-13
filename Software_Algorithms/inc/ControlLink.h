@@ -10,7 +10,6 @@
 typedef struct {
 	CtrlNode_TypeDef* Nodes;
 	uint8_t NodeNum;
-	uint8_t excutenum;//执行次数，到最大分频值自动回绕
 } CtrlLink_TypeDef;
 
 void CtrlLink_Init(CtrlLink_TypeDef* Link,uint8_t NodeNum,uint8_t* divs);

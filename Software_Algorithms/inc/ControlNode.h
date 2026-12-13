@@ -16,18 +16,19 @@
 #include <stdbool.h>
 
 /* 回调类型随数据类型自动切换 */
-typedef void (*controllaw)(ctrl_data_t* data, ctrl_data_t* out);
-typedef void (*out_cb)(ctrl_data_t* data);
+typedef void (*controllaw)(void* arg,ctrl_data_t* data, ctrl_data_t* out);
+typedef void (*out_cb)(void* arg,ctrl_data_t* data);
 
 typedef struct {
+	void* arg;					   /*上下文*/
     ctrl_data_t* data;             /* 指向输入数据或数据数组 */
     uint8_t      datalenth;        /* data 元素个数 */
     ctrl_data_t* processeddata;    /* 指向处理后输出缓冲区 */
     uint8_t      processeddatalenth; /* processeddata 元素个数 */
     controllaw   controllaw_callback;
     out_cb       out_callback;
-    uint8_t      outnum;           /* 已执行次数，内部字段请勿直接修改 */
-	uint8_t		 divcount;
+    uint8_t      outnum;          	/* 已输出次数，内部字段请勿直接修改 */
+	uint8_t		 divcount; 			/*分频计数*/
 	uint8_t		 div;
 	bool inited;
 } CtrlNode_TypeDef;
@@ -36,7 +37,8 @@ typedef struct {
  * @brief 初始化控制节点
  * @note  data 与 processeddata 必须非 NULL，否则初始化被跳过
  */
-void CtrNodeInit(CtrlNode_TypeDef* Node,
+void CtrlNodeInit(void* arg,
+				 CtrlNode_TypeDef* Node,
                  ctrl_data_t* data,
                  uint8_t datalenth,
                  ctrl_data_t* processeddata,
