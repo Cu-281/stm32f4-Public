@@ -70,13 +70,13 @@ bool Queue_CheckByte(Queue_Typedef* q, uint8_t* out_data, uint16_t index);
 
 static inline bool Queue_IsEmpty(const Queue_Typedef* q)
 {
-	if(q == NULL) {return false;}
+	if(q == NULL) {return true;}							//由于查空主要是为了确认某些事情的结束，这里NULL返回true，实际使用必须先初始化以及先检查Queue_IsInited
     return (q != NULL) && (q->count == 0);
 }
 
 static inline bool Queue_IsFull(const Queue_Typedef* q)
 {
-	if(q == NULL) {return false;}
+	if(q == NULL) {return true;}
     return (q != NULL) && (q->count == q->length);
 }
 
